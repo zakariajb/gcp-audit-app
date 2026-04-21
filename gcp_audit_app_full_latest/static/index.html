@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GCP Resource Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=12">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="gcp-mark" aria-hidden="true"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span></span>
+      <span>GCP Resource Audit</span>
+    </a>
+    <nav class="topnav">
+      <button class="nav-btn" id="settingsToggle">Settings</button>
+      <a class="nav-btn nav-link" href="/logs">Logs</a>
+    </nav>
+  </header>
+
+  <aside class="settings-drawer hidden" id="settingsDrawer">
+    <div class="drawer-card">
+      <div class="drawer-head">
+        <h2>Default options</h2>
+        <button class="icon-btn" id="settingsClose">✕</button>
+      </div>
+      <p class="muted">These values apply automatically to every script, unless the same flags are provided in the custom options for a specific run.</p>
+      <div class="field-group">
+        <label for="defaultOrgId">Organization ID</label>
+        <input id="defaultOrgId" type="text" placeholder="142243401569">
+      </div>
+      <div class="field-group">
+        <label for="defaultExcludeFolders">Exclude folders</label>
+        <textarea id="defaultExcludeFolders" rows="4" placeholder="636483582406, 636483582408, 636483582455"></textarea>
+        <div class="hint">Comma, space, or line-separated values are accepted.</div>
+      </div>
+      <div class="drawer-actions">
+        <button class="secondary-btn" id="reloadDefaultsBtn">Reload</button>
+        <button class="primary-btn" id="saveDefaultsBtn">Save defaults</button>
+      </div>
+      <div class="divider"></div>
+      <h3>Add functionalities</h3>
+      <div class="field-group">
+        <label for="newScriptName">Add script</label>
+        <input id="newScriptName" type="text" placeholder="list_new_resource.py">
+      </div>
+      <div class="field-group">
+        <label for="newResourceName">Resource name</label>
+        <input id="newResourceName" type="text" placeholder="New Resource">
+      </div>
+      <div class="field-group">
+        <label for="newScriptContent">Python script content</label>
+        <textarea id="newScriptContent" rows="12" placeholder="# write your script here"></textarea>
+      </div>
+      <div class="drawer-actions">
+        <button class="primary-btn" id="addScriptBtn">Save script</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Audit dashboard</div>
+        <h1>Review your GCP resources with one clean interface</h1>
+        <p class="subtle">Select a resource, inspect the latest CSV, refresh it on demand, and download the output.</p>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="left-panel">
+        <div class="card">
+          <h2>Resources</h2>
+          <div class="field-group">
+            <label for="resourceSelect">Available resources to audit</label>
+            <select id="resourceSelect"></select>
+          </div>
+          <div class="script-actions">
+            <div class="override-row">
+              <button class="secondary-btn" id="toggleOverrideBtn" type="button">Override options</button>
+              <span class="info-tip" tabindex="0">?
+                <span class="tooltip">Use this to provide script-specific flags for the selected run only. These values override the same default flags from Settings for this script execution.</span>
+              </span>
+            </div>
+            <div class="override-panel hidden" id="overridePanel">
+              <input id="customOptionsInput" class="inline-input full-width" type="text" placeholder="--org-id 142243401569">
+            </div>
+            <div class="left-action-buttons">
+              <button class="primary-btn" id="refreshBtn">Refresh</button>
+              <button class="secondary-btn" id="downloadBtn">Download Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="card result-card">
+          <div class="results-toolbar">
+            <div>
+              <h2 id="resourceTitle">Audit data</h2>
+              <div class="muted" id="resourceMeta">Select a resource to view the latest data.</div>
+            </div>
+          </div>
+
+          <div class="results-summary muted" id="resultsSummary">Preview is limited for performance.</div>
+
+          <div class="results-panel" id="resultsPanel">
+            <div class="empty-state" id="emptyState">No data yet.</div>
+            <div class="loading-overlay hidden" id="loadingOverlay">
+              <div class="spinner"></div>
+            </div>
+            <div class="table-wrap hidden" id="tableWrap">
+              <table id="resultsTable"></table>
+            </div>
+          </div>
+
+          <div class="command-box">
+            <div class="muted-title">Effective command options</div>
+            <pre id="effectiveArgs">(none)</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="readme-section card">
+      <div class="section-head"><h2>Documentation</h2></div>
+      <div id="readmeContent" class="markdown-body"><p class="muted">Loading documentation…</p></div>
+    </section>
+  </main>
+
+  <div class="toast hidden" id="toast"></div>
+  <script src="/static/app.js?v=12"></script>
+</body>
+</html>

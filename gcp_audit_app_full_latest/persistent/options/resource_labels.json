@@ -1,0 +1,13 @@
+{
+  "list_clusters": "GKE Clusters",
+  "list_csql": "Cloud SQL Instances",
+  "list_dns": "Cloud DNS Zones",
+  "list_firewall": "Firewall Rules",
+  "list_gcs": "Cloud Storage Buckets",
+  "list_nats": "Cloud NAT Gateways",
+  "list_principals": "IAM Principals",
+  "list_SA": "Service Accounts",
+  "list_users": "Users",
+  "list_vms": "Virtual Machines",
+  "test_script": "test"
+}

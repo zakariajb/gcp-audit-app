@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Logs · GCP Resource Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=12">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="gcp-mark" aria-hidden="true"><span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span></span>
+      <span>GCP Resource Audit</span>
+    </a>
+    <nav class="topnav">
+      <a class="nav-btn nav-link" href="/">Home</a>
+      <button class="nav-btn active">Logs</button>
+    </nav>
+  </header>
+
+  <main class="page logs-page">
+    <section class="card">
+      <div class="results-toolbar">
+        <div>
+          <h1>Execution logs</h1>
+          <div class="muted">Full stdout, stderr, and execution events.</div>
+        </div>
+        <div class="action-cluster">
+          <button class="secondary-btn" id="reloadLogsBtn">Reload</button>
+        </div>
+      </div>
+      <pre class="log-view" id="logsContent">Loading logs…</pre>
+    </section>
+  </main>
+
+  <script src="/static/logs.js?v=12"></script>
+</body>
+</html>
