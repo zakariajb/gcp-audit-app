@@ -1,5 +1,7 @@
 # GCP Resource Audit Platform
 
+![Screenshot](screenshot.png)
+
 ## Overview
 
 This repository contains a **GCP resource audit platform** built around two execution modes:
